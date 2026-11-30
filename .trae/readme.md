@@ -4,6 +4,7 @@
 python -m venv .venv
 # 激活虚拟环境
 & ".\.venv\Scripts\Activate.ps1"
+.\venv\Scripts\activate
 # 退出虚拟环境
 deactivate
 # 删除虚拟环境
