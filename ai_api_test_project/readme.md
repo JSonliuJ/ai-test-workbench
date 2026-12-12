@@ -248,3 +248,62 @@ xx接口
 2. 对应本节课Fixture、Conftest知识点讲解错误原因；
 3. 输出优化后的完整无BUG代码；
 ```
+## 测试报告
+**1.** 脚本生成提示词
+帮我把xx接口文档上的xx接口，生成符合pytest规则的用例，用例的要求，需要加上xx
+```
+【角色】
+你是一位资深接口自动化测试工程师，擅长编写企业级自动化测试用例。
+
+【项目背景】
+我们的接口自动化测试项目基于 Python + Pytest + Requests + Allure。
+
+【项目规范】
+1. conftest.py 规范：
+   - session 级 fixture：http_client（全局HTTP客户端）、login_token（全局登录Token）
+   - function 级 fixture：temp_order（临时订单，自动创建+清理）
+   - 所有 fixture 都使用 with allure.step() 添加步骤记录
+   - 使用 allure.attach() 记录请求/响应数据
+2. HTTP 客户端：使用 HttpClient 类，base_url = "http://localhost:8000/api/v1"
+3. 无全局变量原则：
+   - 禁止使用 global 声明变量
+   - 测试数据通过 fixture 参数传递
+   - 跨测试共享数据通过 conftest.py 中的 session 级 fixture
+4. 自动清脏数据：
+   - 所有测试数据通过 function 级 fixture 创建
+   - fixture 的 teardown 阶段自动清理数据
+   - 使用 try-except 确保清理执行
+5. Allure 注解规范：
+   - @allure.epic：项目级标识
+   - @allure.feature：功能模块
+   - @allure.story：具体场景
+   - @allure.title：用例标题
+   - @allure.description：用例描述
+   - @allure.severity：严重级别（BLOCKER/CRITICAL/NORMAL/MINOR/TRIVIAL）
+   - @allure.step：测试步骤（使用 with allure.step()）
+【任务】
+ 请生成xxxx模块的测试用例，每个接口生成1-2个测试场景：
+  1. 创建订单-成功
+  2. 查询订单列表
+  3. 查询订单详情（按ID）
+  4. 修改订单-成功
+  5. 删除订单-成功
+  生成在D:\xxxxx\test_cases 这个文件夹中
+```
+
+**2.** 代码审核
+
+```
+1. 每个测试方法都要：
+   - 添加完整的 Allure 注解
+   - 使用 with allure.step() 拆分测试步骤
+   - 使用 allure.attach() 记录关键数据
+   - 编写清晰的 assert 断言
+
+4. 代码风格：
+   - 类名：Test[模块名]
+   - 方法名：test_[操作]_[场景]
+   - 添加中文注释
+【输出格式】
+请输出完整的 Python 测试文件代码。
+```
