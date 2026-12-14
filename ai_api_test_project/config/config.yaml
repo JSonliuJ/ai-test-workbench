@@ -1,0 +1,25 @@
+# API 测试接口配置示例
+# 使用 read_yaml() 读取
+
+api:
+  base_url: https://httpbin.org
+  timeout: 30
+  retry_count: 3
+
+headers:
+  Content-Type: application/json
+  Authorization: Bearer ${TOKEN}
+
+endpoints:
+  - name: get
+    path: /get
+    method: GET
+    expected_status: 200
+  - name: post
+    path: /post
+    method: POST
+    expected_status: 200
+  - name: put
+    path: /put
+    method: PUT
+    expected_status: 200
