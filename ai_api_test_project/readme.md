@@ -413,6 +413,8 @@ xx接口
 3. 输出优化后的完整无BUG代码；
 ```
 ## 测试报告
+
+
 **1.** 脚本生成提示词
 帮我把xx接口文档上的xx接口，生成符合pytest规则的用例，用例的要求，需要加上xx
 ```
@@ -470,4 +472,99 @@ xx接口
    - 添加中文注释
 【输出格式】
 请输出完整的 Python 测试文件代码。
+```
+
+## subagent
+
+前面有生成接口需求分析的skill、生成用例的skill，還有生成测试報告的skill，cli-agent的内容不要动，重新帮我按照以下内容再生成新的skill技能：
+```plain
+你是一位资深提示词工程师，专长为 AI 测试系统设计 Skill 提示词。
+  我需要你生成三个独立的系统提示词，它们将分别用于三个 Sub-agent（全部由大模型驱动，负责推理与生成），以及一个CLI-agent（机械执行，不经过大模型）。整个架构如下：
+  - 需求解析 Sub-agent：将自然语言需求 + 接口文档(JSON) 转换为结构化的测试点清单(JSON)
+  - 用例生成 Sub-agent：将测试点清单 + 接口文档(JSON) 转换为 CLI-agent可直接执行的测试套件(JSON)，包含前置准备、变量、断言、循环、等待等
+  - 报告生成 Sub-agent：将 CLI-agent 执行返回的结果(JSON) 转换为人类可读的 html 测试报告
+  - CLI-agent：负责机械执行用例，它不懂业务，只识别严格的 JSON 指令并执行 HTTP 请求与断言比较
+
+  背景：这是一个“无代码 + Skill + 大模型”的接口测试系统。用户只需提供自然语言需求和接口文档，后续全部由这些 Sub-agent 
+  自动协作完成。
+
+  要求：
+  1. 每个提示词需包含明确的角色定义（明确是 Sub-agent，并说明其与 CLI-agent 的协作关系）、输入说明、输出格式（严格的JSON 结构，不能有歧义）、关键约束、测试思维要求（如边界值、异常流程、鉴权等）。
+  2. 用例生成 Sub-agent 的提示词中，必须支持变量（{{var}}）、数据准备 Skill引用、循环（loop）、等待（wait）等结构，断言语法要清晰，并且要强调输出的 JSON 是直接交给 CLI-agent执行的，因此必须完全结构化、无歧义。
+  3. 报告生成 Sub-agent 必须严禁捏造数据，只能基于 CLI-agent 返回的原始结果进行分析与汇总。
+  4. 三个提示词的语言均为中文，专业且精确，且各自独立，不引用其他提示词内容。
+  5. 输出时，请分别用“### 1. 需求解析 Sub-agent 提示词”、“### 2. 用例生成 Sub-agent 提示词”、“### 3. 报告生成 Sub-agent提示词”作为标题，每个提示词用代码块包裹。 
+
+  接口文档放在D:xxxxx\info.json
+```
+## 框架skil生成技能
+### 方式1
+```
+这是我的框架代码C:\xxxxxxxxxxxxxxx\ai_api_test_project
+我需要把通用的文件和文件夹保存起来，用例和conftest.py里面的业务代码不适配通用，可以去掉；
+生成一个或者两个案例，案例就用你们的xx项目中的xx接口；
+```
+### 方式2
+```
+帮我初始化一个接口自动化测试框架项目，使用 pytest + requests + allure。
+
+项目要求：
+1. 使用 pytest 框架
+2. 使用 requests 发送 HTTP 请求
+3. 使用 allure 生成测试报告
+4. 需要一个统一的 HttpClient 类封装请求
+5. 需要一个 logger 日志工具
+6. 需要配置文件管理不同环境的 base_url
+7. 需要数据分离，测试数据放在 data 目录的 yaml 文件中
+8. 使用 pytest.ini 配置 pytest
+9. 使用 conftest.py 管理全局 fixture
+10. 需要一个 run_tests.py 方便直接运行所有测试
+
+项目结构：
+huace_project/
+├── config/
+│   └── settings.py          # 配置文件
+├── data/
+│   └── login_data.yaml      # 测试数据
+├── utils/
+│   ├── __init__.py
+│   ├── http_client.py       # HTTP 客户端封装
+│   ├── logger.py            # 日志工具
+│   └── data_loader.py       # 数据加载工具
+├── tests/
+│   ├── __init__.py
+│   └── test_demo_login.py   # 示例测试
+├── pytest.ini               # pytest 配置
+├── requirements.txt         # 依赖
+└── run_tests.py             # 运行脚本
+```
+## 生成allure的用例skill
+### 方式1
+```
+生成用例在 项目路径/tests 中
+帮我生成读书屋项目的测试用例，写一个【流程名称】的流程测试用例。
+
+流程步骤：
+1. 步骤1描述 接口和参数
+2. 步骤2描述 接口和参数
+3. 步骤3描述 接口和参数
+
+要求：
+- 使用 @pytest.mark.run(order=N) 控制执行顺序
+- 使用 allure 注解：@allure.epic、@allure.feature、@allure.story、@allure.title
+- 使用 with allure.step() 划分步骤
+- 响应 code=200 表示成功
+根据接口文档路径填写
+```
+### 方式2
+```plain
+帮我生成测试用例的skill技能，
+要求：
+- 使用 @pytest.mark.run(order=N) 控制执行顺序
+- 使用 allure 注解：@allure.epic、@allure.feature、@allure.story、@allure.title
+- 使用 with allure.step() 划分步骤
+- 响应 code=200 表示成功
+
+单个用例写法可以这个内容D:xxxx\test_login.py
+流程的用例可以参考D:\xxxxx\test_business.py
 ```
